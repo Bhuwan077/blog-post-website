@@ -2,7 +2,7 @@ import express from 'express';
 import posts from './data/posts.js';
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 app.set('view engine', 'ejs');
 app.use(express.static('public'));
@@ -11,6 +11,7 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/', (req, res) => {
   res.render('index', { posts: posts });
 });
+
 app.get('/posts/new', (req, res) => {
   res.render('new');
 });
@@ -48,6 +49,8 @@ app.post('/posts/:id/edit', (req, res) => {
   res.redirect('/');
 });
 
-app.listen(port, () => {
-  console.log(`Server running on port ${port}`);
-});
+if (import.meta.url === `file://${process.argv[1]}`) {
+  app.listen(port, () => console.log(`Server running on port ${port}`));
+}
+
+export default app;
